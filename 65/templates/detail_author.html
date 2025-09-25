@@ -1,0 +1,23 @@
+<!-- templates/detail_author.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Author Details</title>
+</head>
+<body>
+    <h1>Author Details</h1>
+
+    <p><strong>Name:</strong> {{ author.name }}</p>
+    <p><strong>Bio:</strong> {{ author.bio }}</p>
+    <p><strong>Date of Birth:</strong> {{ author.date_of_birth }}</p>
+    <p><strong>Country:</strong> {{ author.country }}</p>
+
+    <p>
+        <a href="{% url 'update_author' author.pk %}">Edit</a> |
+        <a href="{% url 'delete_author' author.pk %}">Delete</a> |
+        <a href="{% url 'author_list' %}">Back to Author List</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<h1>{{ book.title }}</h1>
+<p><strong>Автор:</strong> {{ book.author }}</p>
+<p><strong>Категория:</strong> {{ book.category.name }}</p>
+<p><strong>Дата публикации:</strong> {{ book.published_date }}</p>
+
+<a href="{% url 'book-list' book.category.pk %}">Назад к списку книг категории</a>

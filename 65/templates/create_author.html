@@ -1,0 +1,38 @@
+<!-- templates/create_author.html -->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать автора</title>
+</head>
+<body>
+    <h1>Создать автора</h1>
+
+    <!-- Показываем ошибки формы, если есть -->
+    {% if form.errors %}
+        <div style="color: red;">
+            <p>Пожалуйста, исправьте ошибки в форме:</p>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <!-- Форма создания автора -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <p><a href="{% url 'author_list' %}">Назад к списку авторов</a></p>
+</body>
+</html>
